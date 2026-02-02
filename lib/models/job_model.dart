@@ -14,8 +14,9 @@ class JobModel {
   final String companyLogo;
   final bool isRemote;
   final String experienceLevel; // 'entry', 'mid', 'senior', 'executive'
-  final String category; // 'tech', 'design', 'marketing', 'finance', 'hr', 'sales'
-  
+  final String
+  category; // 'tech', 'design', 'marketing', 'finance', 'hr', 'sales'
+
   JobModel({
     required this.id,
     required this.title,
@@ -34,7 +35,7 @@ class JobModel {
     required this.experienceLevel,
     required this.category,
   });
-  
+
   // Demo job data
   static List<JobModel> get demoJobs => [
     JobModel(
@@ -46,7 +47,8 @@ class JobModel {
       tags: ['Flutter', 'Dart', 'Mobile', 'Firebase'],
       salary: 120000,
       currency: 'USD',
-      description: 'We are looking for an experienced Flutter Developer to join our mobile team...',
+      description:
+          'We are looking for an experienced Flutter Developer to join our mobile team...',
       requirements: [
         '3+ years of Flutter experience',
         'Strong understanding of Dart',
@@ -102,7 +104,8 @@ class JobModel {
       tags: ['SEO', 'SEM', 'Social Media', 'Analytics'],
       salary: 85000,
       currency: 'USD',
-      description: 'Lead our digital marketing efforts and drive user acquisition...',
+      description:
+          'Lead our digital marketing efforts and drive user acquisition...',
       requirements: [
         '4+ years of digital marketing experience',
         'Experience with Google Analytics',

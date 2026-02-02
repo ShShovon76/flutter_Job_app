@@ -4,6 +4,9 @@ import 'package:job_app/features/auth/presentation/login_screen.dart';
 import 'package:job_app/features/auth/presentation/register_screen.dart';
 import 'package:job_app/features/auth/presentation/role_selection_screen.dart';
 import 'package:job_app/features/auth/presentation/forgot_password_screen.dart';
+import 'package:job_app/features/employer/presentation/settings/employer_notifications_screen.dart';
+import 'package:job_app/features/employer/presentation/settings/employer_settings_screen.dart';
+import 'package:job_app/features/employer/presentation/settings/subscription_screen.dart';
 import 'package:job_app/features/job_seeker/presentation/shell/job_seeker_shell.dart';
 import 'package:job_app/features/job_seeker/presentation/home/job_feed_screen.dart';
 import 'package:job_app/features/job_seeker/presentation/job/job_details_screen.dart';
@@ -25,6 +28,15 @@ import 'package:job_app/features/job_seeker/presentation/profile/education_scree
 import 'package:job_app/features/job_seeker/presentation/profile/experience_screen.dart';
 import 'package:job_app/features/job_seeker/presentation/settings/notifications_screen.dart';
 import 'package:job_app/features/job_seeker/presentation/settings/settings_screen.dart';
+
+import 'package:job_app/features/employer/presentation/jobs/job_list_screen.dart';
+import 'package:job_app/features/employer/presentation/jobs/post_job_screen.dart';
+import 'package:job_app/features/employer/presentation/jobs/edit_job_screen.dart';
+import 'package:job_app/features/employer/presentation/candidates/applicants_list_screen.dart';
+import 'package:job_app/features/employer/presentation/candidates/candidate_profile_screen.dart';
+import 'package:job_app/features/employer/presentation/company/company_profile_screen.dart';
+import 'package:job_app/features/employer/presentation/company/edit_company_profile_screen.dart';
+
 import 'route_names.dart';
 
 class AppRouter {
@@ -107,6 +119,38 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const NotificationsScreen());
       case RouteNames.settings:
         return MaterialPageRoute(builder: (_) => const SettingsScreen());
+
+        case RouteNames.jobList:
+  return MaterialPageRoute(builder: (_) => const JobListScreen());
+case RouteNames.postJob:
+  return MaterialPageRoute(builder: (_) => const PostJobScreen());
+case RouteNames.editJob:
+  final jobId = settings.arguments as String?;
+  return MaterialPageRoute(
+    builder: (_) => EditJobScreen(jobId: jobId ?? '101'),
+  );
+case RouteNames.applicantsList:
+  final jobId = settings.arguments as String?;
+  return MaterialPageRoute(
+    builder: (_) => ApplicantsListScreen(jobId: jobId),
+  );
+case RouteNames.candidateProfile:
+  final candidateId = settings.arguments as String?;
+  return MaterialPageRoute(
+    builder: (_) => CandidateProfileScreen(
+      candidateId: candidateId ?? '1',
+    ),
+  );
+case RouteNames.companyProfile:
+  return MaterialPageRoute(builder: (_) => const CompanyProfileScreen());
+case RouteNames.editCompanyProfile:
+  return MaterialPageRoute(builder: (_) => const EditCompanyProfileScreen());
+case RouteNames.subscription:
+  return MaterialPageRoute(builder: (_) => const SubscriptionScreen());
+case RouteNames.employerNotifications:
+  return MaterialPageRoute(builder: (_) => const EmployerNotificationsScreen());
+case RouteNames.employerSettings:
+  return MaterialPageRoute(builder: (_) => const EmployerSettingsScreen());
 
       default:
         return MaterialPageRoute(

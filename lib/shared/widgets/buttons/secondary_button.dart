@@ -4,7 +4,7 @@ import 'package:job_app/core/constants/app_sizes.dart';
 
 class SecondaryButton extends StatelessWidget {
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool isLoading;
   final bool isDisabled;
   final double? width;
@@ -36,9 +36,7 @@ class SecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: isDisabled || isLoading ? null : onPressed,
         style: OutlinedButton.styleFrom(
-          side: BorderSide(
-            color: borderColor ?? AppColors.primary,
-          ),
+          side: BorderSide(color: borderColor ?? AppColors.primary),
           foregroundColor: textColor ?? AppColors.primary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSizes.buttonRadius),

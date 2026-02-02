@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:job_app/core/constants/app_colors.dart';
+import 'package:job_app/features/employer/presentation/candidates/applicants_list_screen.dart';
+import 'package:job_app/features/employer/presentation/company/company_profile_screen.dart';
 import 'package:job_app/features/employer/presentation/dashboard/employer_dashboard_screen.dart';
+import 'package:job_app/features/employer/presentation/jobs/job_list_screen.dart';
 import 'package:job_app/features/job_seeker/presentation/profile/profile_screen.dart';
 
 class EmployerShell extends StatefulWidget {
@@ -15,9 +18,9 @@ class _EmployerShellState extends State<EmployerShell> {
 
   final List<Widget> _screens = [
     const EmployerDashboardScreen(),
-    const Scaffold(body: Center(child: Text('Jobs Screen'))),
-    const Scaffold(body: Center(child: Text('Candidates Screen'))),
-    const Scaffold(body: Center(child: Text('Company Screen'))),
+    const JobListScreen(),
+    const ApplicantsListScreen(),
+    const CompanyProfileScreen(),
     const ProfileScreen(),
   ];
 

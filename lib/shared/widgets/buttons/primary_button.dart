@@ -59,6 +59,7 @@ class PrimaryButton extends StatelessWidget {
                     const SizedBox(width: AppSizes.sm),
                   ],
                   Flexible(
+                    // <-- good, this helps text overflow
                     child: Text(
                       text,
                       maxLines: 1,
