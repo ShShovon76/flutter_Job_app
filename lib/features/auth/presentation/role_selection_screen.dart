@@ -18,9 +18,17 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
     if (_selectedRole == null) return;
 
     if (_selectedRole == 'job_seeker') {
-      Navigator.pushReplacementNamed(context, RouteNames.jobSeekerShell);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        RouteNames.jobSeekerShell,
+        (route) => false, // removes all previous routes
+      );
     } else if (_selectedRole == 'employer') {
-      Navigator.pushReplacementNamed(context, RouteNames.employerShell);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        RouteNames.employerShell,
+        (route) => false,
+      );
     }
   }
 
@@ -65,7 +73,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                         color: _selectedRole == 'job_seeker'
                             ? AppColors.primary.withOpacity(0.1)
                             : AppColors.surface,
-                        borderRadius: BorderRadius.circular(AppSizes.cardRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppSizes.cardRadius,
+                        ),
                         border: Border.all(
                           color: _selectedRole == 'job_seeker'
                               ? AppColors.primary
@@ -80,8 +90,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                             height: 60,
                             decoration: BoxDecoration(
                               color: AppColors.primary.withOpacity(0.1),
-                              borderRadius:
-                                  BorderRadius.circular(AppSizes.radiusLg),
+                              borderRadius: BorderRadius.circular(
+                                AppSizes.radiusLg,
+                              ),
                             ),
                             child: Icon(
                               Icons.person_search,
@@ -99,16 +110,12 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .headlineSmall
-                                      ?.copyWith(
-                                        color: AppColors.textPrimary,
-                                      ),
+                                      ?.copyWith(color: AppColors.textPrimary),
                                 ),
                                 const SizedBox(height: AppSizes.sm),
                                 Text(
                                   'Find your dream job, apply to positions, and track your applications',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
+                                  style: Theme.of(context).textTheme.bodyMedium
                                       ?.copyWith(
                                         color: AppColors.textSecondary,
                                       ),
@@ -134,7 +141,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                         color: _selectedRole == 'employer'
                             ? AppColors.primary.withOpacity(0.1)
                             : AppColors.surface,
-                        borderRadius: BorderRadius.circular(AppSizes.cardRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppSizes.cardRadius,
+                        ),
                         border: Border.all(
                           color: _selectedRole == 'employer'
                               ? AppColors.primary
@@ -149,8 +158,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                             height: 60,
                             decoration: BoxDecoration(
                               color: AppColors.secondary.withOpacity(0.1),
-                              borderRadius:
-                                  BorderRadius.circular(AppSizes.radiusLg),
+                              borderRadius: BorderRadius.circular(
+                                AppSizes.radiusLg,
+                              ),
                             ),
                             child: Icon(
                               Icons.business_center,
@@ -168,16 +178,12 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .headlineSmall
-                                      ?.copyWith(
-                                        color: AppColors.textPrimary,
-                                      ),
+                                      ?.copyWith(color: AppColors.textPrimary),
                                 ),
                                 const SizedBox(height: AppSizes.sm),
                                 Text(
                                   'Post jobs, find candidates, and manage your hiring process',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
+                                  style: Theme.of(context).textTheme.bodyMedium
                                       ?.copyWith(
                                         color: AppColors.textSecondary,
                                       ),
